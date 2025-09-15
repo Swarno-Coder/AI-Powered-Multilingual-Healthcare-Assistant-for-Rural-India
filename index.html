@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>स्वास्थ्य सहायक - Healthcare Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Language Selection Screen -->
+    <div id="languageSelection" class="screen active">
+        <div class="container">
+            <div class="language-selection">
+                <div class="welcome-header">
+                    <h1>स्वास्थ्य सहायक</h1>
+                    <h2>Healthcare Assistant</h2>
+                    <p>Choose your preferred language / अपनी भाषा चुनें</p>
+                </div>
+                
+                <div class="language-grid">
+                    <div class="language-card" data-lang="hi">
+                        <div class="language-text">
+                            <span class="native">हिंदी</span>
+                            <span class="english">Hindi</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Hindi pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="en">
+                        <div class="language-text">
+                            <span class="native">English</span>
+                            <span class="english">English</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play English pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="bn">
+                        <div class="language-text">
+                            <span class="native">বাংলা</span>
+                            <span class="english">Bengali</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Bengali pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="ta">
+                        <div class="language-text">
+                            <span class="native">தமிழ்</span>
+                            <span class="english">Tamil</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Tamil pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="te">
+                        <div class="language-text">
+                            <span class="native">తెలుగు</span>
+                            <span class="english">Telugu</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Telugu pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="gu">
+                        <div class="language-text">
+                            <span class="native">ગુજરાતી</span>
+                            <span class="english">Gujarati</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Gujarati pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="pa">
+                        <div class="language-text">
+                            <span class="native">ਪੰਜਾਬੀ</span>
+                            <span class="english">Punjabi</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Punjabi pronunciation">🔊</button>
+                    </div>
+                    
+                    <div class="language-card" data-lang="kn">
+                        <div class="language-text">
+                            <span class="native">ಕನ್ನಡ</span>
+                            <span class="english">Kannada</span>
+                        </div>
+                        <button class="audio-btn" aria-label="Play Kannada pronunciation">🔊</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="screen">
+        <header class="app-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 id="appTitle">स्वास्थ्य सहायक</h1>
+                    <div class="user-profile">
+                        <span id="selectedLanguage">हिंदी</span>
+                        <button class="emergency-btn" id="quickEmergency">🚨 Emergency</button>
+                    </div>
+                </div>
+                <div class="greeting-message" id="greetingMessage">
+                    स्वास्थ्य सहायता में आपका स्वागत है
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="service-grid">
+                <div class="service-card" id="symptomChecker">
+                    <div class="service-icon">🩺</div>
+                    <h3>Symptom Checker</h3>
+                    <p>AI-powered health assessment in your language</p>
+                    <div class="integration-badge">OpenAI Integration</div>
+                </div>
+                
+                <div class="service-card" id="healthEducation">
+                    <div class="service-icon">📚</div>
+                    <h3>Health Education</h3>
+                    <p>Learn about health topics with audio guides</p>
+                    <div class="integration-badge">Multilingual Content</div>
+                </div>
+                
+                <div class="service-card" id="emergencyHelp">
+                    <div class="service-icon">🚨</div>
+                    <h3>Emergency Help</h3>
+                    <p>Quick access to emergency services</p>
+                    <div class="integration-badge">GPS & SMS Integration</div>
+                </div>
+                
+                <div class="service-card" id="findHealthcare">
+                    <div class="service-icon">🏥</div>
+                    <h3>Find Healthcare</h3>
+                    <p>Locate nearby hospitals and clinics</p>
+                    <div class="integration-badge">Government DB Integration</div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <span class="activity-icon">🩺</span>
+                        <div class="activity-content">
+                            <p>Fever symptom check - 2 days ago</p>
+                            <span class="activity-status status--warning">Follow-up recommended</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Symptom Checker Screen -->
+    <div id="symptomChecker-screen" class="screen">
+        <header class="screen-header">
+            <div class="container">
+                <button class="back-btn" data-target="dashboard">← Back</button>
+                <h2>Symptom Checker</h2>
+                <div class="cultural-indicator">
+                    <span>🏛️ Culturally Sensitive</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="symptom-interface">
+                <div class="body-diagram">
+                    <div class="body-part" data-part="head">👤</div>
+                    <div class="body-part" data-part="chest">🫁</div>
+                    <div class="body-part" data-part="abdomen">🫃</div>
+                    <div class="body-part" data-part="limbs">🦵</div>
+                    <p>Select affected area / प्रभावित क्षेत्र चुनें</p>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                <p>नमस्ते! मैं आपकी स्वास्थ्य संबंधी समस्या में मदद करूंगा। कृपया अपने लक्षण बताएं।</p>
+                                <p class="translation">Hello! I'll help with your health concerns. Please describe your symptoms.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <button class="voice-btn" id="voiceInput">🎤</button>
+                        <input type="text" id="chatInput" placeholder="अपने लक्षण बताएं / Describe your symptoms">
+                        <button class="send-btn" id="sendMessage">Send</button>
+                    </div>
+
+                    <div class="quick-symptoms">
+                        <button class="symptom-btn" data-symptom="fever">🤒 बुखार / Fever</button>
+                        <button class="symptom-btn" data-symptom="headache">🤕 सिरदर्द / Headache</button>
+                        <button class="symptom-btn" data-symptom="chest-pain">💔 सीने में दर्द / Chest Pain</button>
+                        <button class="symptom-btn" data-symptom="stomach-pain">🤰 पेट दर्द / Stomach Pain</button>
+                    </div>
+                </div>
+
+                <div class="risk-assessment hidden" id="riskAssessment">
+                    <div class="assessment-card">
+                        <div class="urgency-indicator">
+                            <span class="urgency-level" id="urgencyLevel">Medium</span>
+                            <span class="urgency-color" id="urgencyColor"></span>
+                        </div>
+                        <h4>Recommendation</h4>
+                        <p id="recommendation">Based on your symptoms, please consider visiting a healthcare provider within 24-48 hours.</p>
+                        <div class="action-buttons">
+                            <button class="btn btn--primary" id="findNearbyDoctor">Find Nearby Doctor</button>
+                            <button class="btn btn--secondary" id="telemedicineConsult">Telemedicine Consultation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Health Education Screen -->
+    <div id="healthEducation-screen" class="screen">
+        <header class="screen-header">
+            <div class="container">
+                <button class="back-btn" data-target="dashboard">← Back</button>
+                <h2>Health Education</h2>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="education-categories">
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">All Topics</button>
+                    <button class="tab-btn" data-category="womens">Women's Health</button>
+                    <button class="tab-btn" data-category="child">Child Health</button>
+                    <button class="tab-btn" data-category="preventive">Preventive Care</button>
+                    <button class="tab-btn" data-category="mental">Mental Health</button>
+                </div>
+
+                <div class="topics-grid">
+                    <div class="topic-card" data-category="womens">
+                        <div class="topic-icon">🤱</div>
+                        <h4>Maternal Care / मातृ देखभाल</h4>
+                        <p>Pregnancy and childbirth guidance</p>
+                        <div class="topic-actions">
+                            <button class="audio-play-btn">▶️ Listen</button>
+                            <button class="read-more-btn">Read More</button>
+                        </div>
+                        <div class="cultural-notes">
+                            <span>🏛️ Includes regional dietary recommendations</span>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" data-category="child">
+                        <div class="topic-icon">💉</div>
+                        <h4>Vaccination Schedule / टीकाकरण अनुसूची</h4>
+                        <p>Complete immunization guide for children</p>
+                        <div class="topic-actions">
+                            <button class="audio-play-btn">▶️ Listen</button>
+                            <button class="read-more-btn">Read More</button>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" data-category="preventive">
+                        <div class="topic-icon">🥗</div>
+                        <h4>Nutrition Guidelines / पोषण दिशानिर्देश</h4>
+                        <p>Healthy eating habits for your region</p>
+                        <div class="topic-actions">
+                            <button class="audio-play-btn">▶️ Listen</button>
+                            <button class="read-more-btn">Read More</button>
+                        </div>
+                        <div class="cultural-notes">
+                            <span>🌾 Adapted for local food availability</span>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" data-category="mental">
+                        <div class="topic-icon">🧠</div>
+                        <h4>Stress Management / तनाव प्रबंधन</h4>
+                        <p>Coping with daily stress and mental wellness</p>
+                        <div class="topic-actions">
+                            <button class="audio-play-btn">▶️ Listen</button>
+                            <button class="read-more-btn">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Emergency Help Screen -->
+    <div id="emergencyHelp-screen" class="screen">
+        <header class="screen-header emergency">
+            <div class="container">
+                <button class="back-btn" data-target="dashboard">← Back</button>
+                <h2>🚨 Emergency Help</h2>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="emergency-actions">
+                <div class="emergency-grid">
+                    <button class="emergency-card call-btn" data-number="108">
+                        <div class="emergency-icon">📞</div>
+                        <h3>Call 108</h3>
+                        <p>Free Ambulance Service</p>
+                        <div class="service-status">24/7 Available</div>
+                    </button>
+
+                    <button class="emergency-card call-btn" data-number="102">
+                        <div class="emergency-icon">🏥</div>
+                        <h3>Call 102</h3>
+                        <p>Medical Emergency</p>
+                        <div class="service-status">Government Service</div>
+                    </button>
+
+                    <button class="emergency-card" id="nearestHospital">
+                        <div class="emergency-icon">🗺️</div>
+                        <h3>Nearest Hospital</h3>
+                        <p>GPS-based location</p>
+                        <div class="service-status">5 km away</div>
+                    </button>
+
+                    <button class="emergency-card" id="shareLocation">
+                        <div class="emergency-icon">📍</div>
+                        <h3>Share Location</h3>
+                        <p>Send to family/friends</p>
+                        <div class="service-status">WhatsApp/SMS</div>
+                    </button>
+                </div>
+
+                <div class="first-aid-guide">
+                    <h3>Basic First Aid / प्राथमिक चिकित्सा</h3>
+                    <div class="first-aid-steps">
+                        <div class="step-card">
+                            <span class="step-number">1</span>
+                            <p>Check consciousness / होश जांचें</p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-number">2</span>
+                            <p>Call for help / मदद के लिए फोन करें</p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-number">3</span>
+                            <p>Keep patient calm / मरीज़ को शांत रखें</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emergency-phrases">
+                    <h4>Emergency Phrases / आपातकालीन वाक्य</h4>
+                    <div class="phrase-list">
+                        <div class="phrase">
+                            <span class="hindi">मुझे तुरंत डॉक्टर की जरूरत है</span>
+                            <span class="english">"I need a doctor immediately"</span>
+                        </div>
+                        <div class="phrase">
+                            <span class="hindi">कृपया एंबुलेंस बुलाएं</span>
+                            <span class="english">"Please call an ambulance"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Healthcare Facility Finder Screen -->
+    <div id="findHealthcare-screen" class="screen">
+        <header class="screen-header">
+            <div class="container">
+                <button class="back-btn" data-target="dashboard">← Back</button>
+                <h2>Find Healthcare</h2>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="search-filters">
+                <div class="filter-row">
+                    <select class="form-control" id="facilityType">
+                        <option value="all">All Facilities</option>
+                        <option value="PHC">Primary Health Center</option>
+                        <option value="CHC">Community Health Center</option>
+                        <option value="District">District Hospital</option>
+                    </select>
+                    
+                    <select class="form-control" id="specialty">
+                        <option value="all">All Specialties</option>
+                        <option value="general">General Medicine</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="gynecology">Gynecology</option>
+                        <option value="emergency">Emergency</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="facilities-list">
+                <div class="facility-card">
+                    <div class="facility-header">
+                        <h4>Primary Health Center Ranchi</h4>
+                        <div class="facility-type">PHC</div>
+                    </div>
+                    <div class="facility-info">
+                        <div class="distance">📍 5 km away</div>
+                        <div class="phone">📞 +91-651-2234567</div>
+                        <div class="rating">⭐ 4.2/5</div>
+                    </div>
+                    <div class="specialties">
+                        <span class="specialty-tag">General Medicine</span>
+                        <span class="specialty-tag">Pediatrics</span>
+                    </div>
+                    <div class="facility-actions">
+                        <button class="btn btn--primary">Get Directions</button>
+                        <button class="btn btn--secondary">Call Now</button>
+                        <div class="telemedicine-badge">📱 Telemedicine Available</div>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-header">
+                        <h4>Community Health Center Dhanbad</h4>
+                        <div class="facility-type">CHC</div>
+                    </div>
+                    <div class="facility-info">
+                        <div class="distance">📍 12 km away</div>
+                        <div class="phone">📞 +91-326-2345678</div>
+                        <div class="rating">⭐ 4.0/5</div>
+                    </div>
+                    <div class="specialties">
+                        <span class="specialty-tag">Gynecology</span>
+                        <span class="specialty-tag">Surgery</span>
+                        <span class="specialty-tag">Emergency</span>
+                    </div>
+                    <div class="facility-actions">
+                        <button class="btn btn--primary">Get Directions</button>
+                        <button class="btn btn--secondary">Call Now</button>
+                        <div class="integration-note">🔗 Government Directory Connected</div>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-header">
+                        <h4>District Hospital Bokaro</h4>
+                        <div class="facility-type">District</div>
+                    </div>
+                    <div class="facility-info">
+                        <div class="distance">📍 25 km away</div>
+                        <div class="phone">📞 +91-6542-234567</div>
+                        <div class="rating">⭐ 4.5/5</div>
+                    </div>
+                    <div class="specialties">
+                        <span class="specialty-tag">All Specialties</span>
+                        <span class="specialty-tag">ICU</span>
+                        <span class="specialty-tag">Emergency</span>
+                    </div>
+                    <div class="facility-actions">
+                        <button class="btn btn--primary">Get Directions</button>
+                        <button class="btn btn--secondary">Call Now</button>
+                        <div class="scheme-integration">🏛️ Ayushman Bharat Accepted</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cultural Settings Modal -->
+    <div id="culturalSettings" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cultural Preferences</h3>
+                <button class="close-btn" data-target="culturalSettings">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="cultural-options">
+                    <div class="option-group">
+                        <h4>Healthcare Worker Preference</h4>
+                        <label class="radio-option">
+                            <input type="radio" name="gender-preference" value="any"> Any gender
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender-preference" value="female"> Female healthcare worker preferred
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender-preference" value="male"> Male healthcare worker preferred
+                        </label>
+                    </div>
+
+                    <div class="option-group">
+                        <h4>Family Consultation</h4>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="family-involvement"> Include family in health discussions
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="traditional-medicine"> Consider traditional remedies alongside modern medicine
+                        </label>
+                    </div>
+
+                    <div class="option-group">
+                        <h4>Privacy Settings</h4>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="private-consultation"> Request private consultation
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="religious-considerations"> Accommodate religious practices
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary" id="saveCulturalSettings">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Connecting to AI Assistant...</p>
+            <div class="integration-status">
+                <div class="status-item">
+                    <span class="status-dot success"></span>
+                    <span>OpenAI API Connected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot success"></span>
+                    <span>Translation Service Active</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot warning"></span>
+                    <span>Telemedicine Platform Connecting...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Disclaimer -->
+    <div class="medical-disclaimer">
+        <p><strong>चिकित्सा अस्वीकरण:</strong> यह जानकारी केवल शिक्षा के लिए है। गंभीर स्वास्थ्य समस्याओं के लिए डॉक्टर से सलाह लें।</p>
+        <p><strong>Medical Disclaimer:</strong> This information is for educational purposes only. For serious health concerns, consult a healthcare professional.</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
